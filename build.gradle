@@ -1,0 +1,28 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // hibernate-core 7.4.4.Final pulls hibernate-models 1.1.1; the same bug is
+    // still present in the latest standalone hibernate-models 1.2.0.
+    implementation 'org.hibernate.orm:hibernate-core:7.4.4.Final'
+    implementation 'com.h2database:h2:2.3.232'
+    // Present only so @JdbcTypeCode(SqlTypes.JSON) has a JSON provider; the crash
+    // happens during entity binding, before any JSON serialization.
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.18.2'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+application {
+    mainClass = 'repro.Main'
+}
